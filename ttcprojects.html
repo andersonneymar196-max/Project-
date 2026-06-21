@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTC Projects – Renovatie & Bouw</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-dark:#1a2e4a;
+  --blue-mid:#1e5fa8;
+  --blue-light:#2d82d4;
+  --gray-light:#f5f7fa;
+  --gray-mid:#8a9ab0;
+  --white:#ffffff;
+  --text-dark:#0f1e2e;
+  --text-body:#3a4a5c;
+  --green:#25d366;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text-body);background:var(--white);line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;background:rgba(10,20,35,0.97);backdrop-filter:blur(8px)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-box{width:44px;height:44px;background:var(--blue-mid);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-text{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--white)}
+.logo-text span{color:var(--blue-light)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--blue-mid)!important;color:var(--white)!important;padding:9px 20px!important;border-radius:6px!important;font-weight:600!important}
+.nav-cta:hover{background:var(--blue-light)!important}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#0a1422 0%,#0f2040 60%,#13294d 100%);display:flex;flex-direction:column;justify-content:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231e5fa8' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(30,95,168,0.25);border:1px solid rgba(45,130,212,0.4);color:#6db8f5;font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;margin-bottom:28px;width:fit-content}
+.hero-badge::before{content:'';width:7px;height:7px;background:#4caf7d;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,7vw,88px);font-weight:800;color:var(--white);line-height:1.0;max-width:700px;margin-bottom:24px}
+.hero h1 .accent{color:var(--blue-light);display:block}
+.hero p{font-size:18px;color:rgba(255,255,255,0.65);max-width:480px;margin-bottom:40px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--blue-mid);color:var(--white);padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--blue-light);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:rgba(255,255,255,0.85);padding:14px 28px;border-radius:8px;border:1px solid rgba(255,255,255,0.25);text-decoration:none;font-weight:500;font-size:15px;transition:all .2s}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.07)}
+.hero-stats{display:flex;gap:40px;margin-top:64px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:40px}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:700;color:var(--white);line-height:1}
+.stat-num span{color:var(--blue-light)}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.45);margin-top:4px;text-transform:uppercase;letter-spacing:.8px}
+
+/* SECTIONS */
+section{padding:90px 5%}
+.section-label{font-size:12px;font-weight:700;color:var(--blue-mid);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;color:var(--text-dark);line-height:1.1;margin-bottom:16px}
+.section-sub{font-size:17px;color:var(--text-body);max-width:560px;line-height:1.7}
+
+/* MEDIA SECTION */
+#media{background:var(--white)}
+.media-header{margin-bottom:40px}
+
+/* TABS */
+.media-tabs{display:flex;gap:0;margin-bottom:32px;border-bottom:2px solid #e8edf2}
+.media-tab{padding:12px 24px;font-size:14px;font-weight:600;color:var(--gray-mid);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Inter',sans-serif}
+.media-tab.active{color:var(--blue-mid);border-bottom-color:var(--blue-mid)}
+.media-tab:hover{color:var(--text-dark)}
+.media-panel{display:none}
+.media-panel.active{display:block}
+
+/* FOTOS GRID */
+.fotos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.foto-slot{aspect-ratio:4/3;border-radius:10px;border:2px dashed rgba(30,95,168,0.2);background:var(--gray-light);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;transition:border-color .2s,background .2s}
+.foto-slot:hover{border-color:var(--blue-mid);background:#e8f1fb}
+.foto-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:8px}
+.foto-slot .upload-label{text-align:center;color:var(--gray-mid);font-size:12px;z-index:1;pointer-events:none;padding:8px}
+.foto-slot .upload-label svg{width:28px;height:28px;stroke:var(--gray-mid);fill:none;stroke-width:1.5;display:block;margin:0 auto 6px}
+.foto-slot input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.foto-remove{position:absolute;top:6px;right:6px;background:rgba(0,0,0,0.65);color:white;border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:13px;display:none;align-items:center;justify-content:center;z-index:10}
+.foto-slot.has-img .foto-remove{display:flex}
+.foto-slot.has-img .upload-label{display:none}
+.foto-slot.has-img input[type=file]{display:none}
+
+/* VIDEO GRID */
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-slot{border-radius:12px;border:2px dashed rgba(30,95,168,0.2);background:var(--gray-light);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;transition:border-color .2s;aspect-ratio:16/9}
+.video-slot:hover{border-color:var(--blue-mid);background:#e8f1fb}
+.video-slot video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:10px}
+.video-slot .upload-label{text-align:center;color:var(--gray-mid);font-size:13px;z-index:1;pointer-events:none;padding:16px}
+.video-slot .upload-label svg{width:36px;height:36px;stroke:var(--gray-mid);fill:none;stroke-width:1.5;display:block;margin:0 auto 8px}
+.video-slot input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.video-remove{position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.65);color:white;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:13px;display:none;align-items:center;justify-content:center;z-index:10}
+.video-slot.has-vid .video-remove{display:flex}
+.video-slot.has-vid .upload-label{display:none}
+.video-slot.has-vid input[type=file]{display:none}
+
+/* DIENSTEN */
+#diensten{background:var(--gray-light)}
+.diensten-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:52px}
+.dienst-card{background:var(--white);border-radius:14px;padding:32px 28px;border:1px solid rgba(0,0,0,0.06);transition:box-shadow .2s,transform .2s;position:relative;overflow:hidden}
+.dienst-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue-mid);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.dienst-card:hover::before{transform:scaleX(1)}
+.dienst-card:hover{box-shadow:0 8px 32px rgba(30,95,168,0.1);transform:translateY(-3px)}
+.dienst-icon{width:52px;height:52px;background:#e8f1fb;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.dienst-icon svg{width:26px;height:26px;stroke:var(--blue-mid);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dienst-card h3{font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:10px}
+.dienst-card p{font-size:15px;color:var(--text-body);line-height:1.65;margin-bottom:18px}
+.dienst-price{font-size:13px;font-weight:600;color:var(--blue-mid);background:#e8f1fb;padding:5px 12px;border-radius:20px;display:inline-block}
+
+/* WERKWIJZE */
+#werkwijze{background:var(--white)}
+.werkwijze-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:52px}
+.stap{padding:28px 16px;text-align:center}
+.stap-num{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:800;color:rgba(30,95,168,0.1);line-height:1;margin-bottom:12px}
+.stap-dot{width:48px;height:48px;background:var(--blue-mid);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.stap-dot svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round}
+.stap h3{font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:8px}
+.stap p{font-size:13px;color:var(--gray-mid);line-height:1.6}
+
+/* OVER ONS */
+#over-ons{background:var(--blue-dark);color:var(--white)}
+#over-ons .section-title{color:var(--white)}
+#over-ons .section-label{color:var(--blue-light)}
+#over-ons .section-sub{color:rgba(255,255,255,0.65)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-visual{background:rgba(30,95,168,0.2);border-radius:16px;border:1px solid rgba(45,130,212,0.2);padding:36px;position:relative;overflow:hidden}
+.about-visual::before{content:'TTC';font-family:'Barlow Condensed',sans-serif;font-size:120px;font-weight:800;color:rgba(45,130,212,0.06);position:absolute;bottom:-20px;right:-10px;line-height:1;pointer-events:none}
+.owner-card{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.owner-avatar{width:64px;height:64px;border-radius:50%;background:var(--blue-mid);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;color:white;flex-shrink:0;border:3px solid rgba(45,130,212,0.5)}
+.owner-info h3{font-size:19px;font-weight:700;color:var(--white)}
+.owner-info p{font-size:13px;color:rgba(255,255,255,0.5);margin-top:3px}
+.flags{display:flex;gap:8px;margin-bottom:20px}
+.flag-badge{padding:5px 12px;border-radius:20px;font-size:13px;font-weight:500;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.12)}
+.contact-quick{display:flex;flex-direction:column;gap:12px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1)}
+.cq-item{display:flex;align-items:center;gap:12px}
+.cq-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cq-icon svg{width:18px;height:18px;fill:white}
+.cq-text{font-size:14px;color:rgba(255,255,255,0.8)}
+.cq-text strong{color:white;display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;opacity:.5}
+.about-bullets{list-style:none;margin-top:24px}
+.about-bullets li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:rgba(255,255,255,0.7);margin-bottom:12px;line-height:1.6}
+.about-bullets li::before{content:'✓';color:#4caf7d;font-weight:700;flex-shrink:0;margin-top:2px}
+
+/* CONTACT */
+#contact{background:var(--gray-light)}
+.contact-layout{display:grid;grid-template-columns:1fr 1.7fr;gap:40px;margin-top:52px;align-items:start}
+.contact-sidebar{display:flex;flex-direction:column;gap:20px}
+.sidebar-card{background:var(--white);border-radius:14px;padding:24px;border:1px solid rgba(0,0,0,0.06)}
+.sidebar-card h4{font-size:12px;font-weight:700;color:var(--text-dark);text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px}
+.sidebar-contact-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sidebar-contact-item:last-child{margin-bottom:0}
+.sc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sc-text strong{display:block;font-size:12px;font-weight:700;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.sc-text span,.sc-text a{font-size:14px;color:var(--text-dark);text-decoration:none;font-weight:500}
+.sc-text a:hover{color:var(--blue-mid)}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.badge{padding:5px 11px;border-radius:12px;font-size:12px;font-weight:600}
+.badge-blue{background:#e8f1fb;color:var(--blue-mid)}
+.badge-green{background:#e8f8ee;color:#2e7d52}
+
+/* FORM */
+.contact-form{background:var(--white);border-radius:16px;padding:40px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 4px 24px rgba(0,0,0,0.05)}
+.contact-form h3{font-size:24px;font-weight:800;color:var(--text-dark);margin-bottom:6px}
+.contact-form .form-sub{font-size:14px;color:var(--gray-mid);margin-bottom:28px;display:flex;align-items:center;gap:6px}
+.form-section-title{font-size:11px;font-weight:700;color:var(--gray-mid);text-transform:uppercase;letter-spacing:1px;margin:20px 0 14px;padding-bottom:8px;border-bottom:1px solid #eef0f3}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--text-dark);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border-radius:8px;border:1.5px solid #e2e8f0;font-size:15px;font-family:'Inter',sans-serif;color:var(--text-dark);background:var(--white);transition:border-color .2s,box-shadow .2s;outline:none;appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(30,95,168,0.08)}
+.form-group textarea{height:100px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.submit-btn{width:100%;background:var(--blue-mid);color:var(--white);border:none;padding:16px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px}
+.submit-btn:hover{background:var(--blue-light)}
+.form-note{font-size:12px;color:var(--gray-mid);text-align:center;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:5px}
+.success-msg{display:none;background:linear-gradient(135deg,#e8f8ee,#d4f0df);border:1px solid #a3d9b8;border-radius:12px;padding:24px;text-align:center;color:#1e5c38;margin-top:16px}
+.success-msg .s-icon{font-size:32px;margin-bottom:8px}
+.success-msg h4{font-size:17px;font-weight:700;margin-bottom:6px}
+.success-msg p{font-size:14px;opacity:.8}
+
+/* FOOTER */
+footer{background:#080f1a;color:rgba(255,255,255,0.5);padding:40px 5%}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--white)}
+.footer-logo span{color:var(--blue-light)}
+footer p{font-size:13px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,0.8)}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);text-decoration:none;transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;fill:white}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .about-grid,.contact-layout{grid-template-columns:1fr}
+  .form-row,.form-row-3{grid-template-columns:1fr}
+  .fotos-grid{grid-template-columns:repeat(2,1fr)}
+  .video-grid{grid-template-columns:1fr}
+  .werkwijze-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:24px}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-box">
+      <svg viewBox="0 0 28 28" fill="none">
+        <rect x="2" y="14" width="6" height="12" rx="1" fill="white" opacity=".7"/>
+        <rect x="11" y="8" width="6" height="18" rx="1" fill="white" opacity=".9"/>
+        <rect x="20" y="2" width="6" height="24" rx="1" fill="white"/>
+        <line x1="2" y1="26" x2="26" y2="26" stroke="white" stroke-width="1.5" opacity=".5"/>
+      </svg>
+    </div>
+    <span class="logo-text">TTC <span>PROJECTS</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#media">Projecten</a></li>
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#werkwijze">Werkwijze</a></li>
+    <li><a href="#over-ons">Over ons</a></li>
+    <li><a href="#contact" class="nav-cta">Gratis offerte</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">Actief in België 🇧🇪 & Nederland 🇳🇱</div>
+  <h1>Renovatie die<span class="accent">voor zich spreekt.</span></h1>
+  <p>Badkamers, keukens en totaalrenovaties — vakwerk van begin tot eind. Eigenaar Tharik Torres staat persoonlijk garant voor elk project.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary" id="heroOfferte">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      Gratis offerte aanvragen
+    </a>
+    <a href="#media" class="btn-secondary">Onze projecten bekijken</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">100<span>%</span></div><div class="stat-label">Klanttevredenheid</div></div>
+    <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Landen</div></div>
+    <div class="stat-item"><div class="stat-num">Snel</div><div class="stat-label">Reactietijd</div></div>
+    <div class="stat-item"><div class="stat-num">Top</div><div class="stat-label">Kwaliteit</div></div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section id="media">
+  <div class="media-header">
+    <div class="section-label">Onze projecten</div>
+    <h2 class="section-title">Bekijk ons werk</h2>
+    <p class="section-sub">Foto's en video's van afgewerkte renovaties — elk project met trots uitgevoerd.</p>
+  </div>
+  <div class="media-tabs">
+    <button class="media-tab active" onclick="showTab('fotos',this)">📸 Foto's (16)</button>
+    <button class="media-tab" onclick="showTab('videos',this)">🎬 Video's (2)</button>
+  </div>
+  <div class="media-panel active" id="panel-fotos">
+    <div class="fotos-grid" id="fotosGrid"></div>
+  </div>
+  <div class="media-panel" id="panel-videos">
+    <div class="video-grid" id="videoGrid"></div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section id="diensten">
+  <div class="section-label">Wat wij doen</div>
+  <h2 class="section-title">Onze diensten</h2>
+  <p class="section-sub">Van badkamer tot complete renovatie — vakwerk met oog voor detail en duurzame kwaliteit.</p>
+  <div class="diensten-grid">
+    <div class="dienst-card">
+      <div class="dienst-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <h3>Badkamerrenovatie</h3>
+      <p>Complete vernieuwing: tegels, sanitair, douche, bad en afwerking. Tijdig, netjes en vakkundig uitgevoerd.</p>
+      <span class="dienst-price">Offerte op maat</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+      <h3>Keukenrenovatie</h3>
+      <p>Strakke nieuwe keuken van A tot Z: kasten, werkblad, tegels en elektriciteit. Volledig of gedeeltelijk.</p>
+      <span class="dienst-price">Offerte op maat</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+      <h3>Totaalrenovatie</h3>
+      <p>Van sloop tot sleutelklaar. Volledige renovatie van woning, appartement of bedrijfspand door heel België en Nederland.</p>
+      <span class="dienst-price">Offerte op maat</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3>Tegelwerk</h3>
+      <p>Professioneel tegelwerk voor vloeren en wanden. Precieze plaatsing, strakke voegen en perfecte afwerking.</p>
+      <span class="dienst-price">Offerte op maat</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+      <h3>Schilderwerk</h3>
+      <p>Interieur en exterieur schilderwerk met kwaliteitsverf. Nette voorbereiding en een mooie, duurzame afwerking.</p>
+      <span class="dienst-price">Offerte op maat</span>
+    </div>
+    <div class="dienst-card">
+      <div class="dienst-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 2 2 0 012 .96h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.82a16 16 0 006.29 6.29l1.22-1.22a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+      <h3>Gratis adviesgesprek</h3>
+      <p>Niet zeker wat u nodig heeft? Tharik Torres helpt u persoonlijk verder. Altijd vrijblijvend, altijd eerlijk.</p>
+      <span class="dienst-price">100% gratis</span>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section id="werkwijze">
+  <div class="section-label">Hoe het werkt</div>
+  <h2 class="section-title">Van aanvraag tot oplevering</h2>
+  <p class="section-sub">Eenvoudig, transparant en zonder verrassingen — zo werken wij bij TTC Projects.</p>
+  <div class="werkwijze-grid">
+    <div class="stap"><div class="stap-dot"><svg viewBox="0 0 22 22"><path d="M11 2a9 9 0 100 18A9 9 0 0011 2z"/><path d="M11 7v4l3 2"/></svg></div><div class="stap-num">01</div><h3>Contacteer ons</h3><p>Via WhatsApp, telefoon of het formulier. We reageren binnen 24u.</p></div>
+    <div class="stap"><div class="stap-dot"><svg viewBox="0 0 22 22"><path d="M14 2H6a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="stap-num">02</div><h3>Gratis offerte</h3><p>We bezoeken uw locatie en stellen een transparante, gedetailleerde offerte op.</p></div>
+    <div class="stap"><div class="stap-dot"><svg viewBox="0 0 22 22"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stap-num">03</div><h3>Akkoord & planning</h3><p>Na uw akkoord plannen we de werken in op een tijdstip dat u past.</p></div>
+    <div class="stap"><div class="stap-dot"><svg viewBox="0 0 22 22"><rect x="2" y="3" width="18" height="16" rx="2"/><path d="M8 3v16M14 3v16M2 9h18M2 15h18"/></svg></div><div class="stap-num">04</div><h3>Uitvoering</h3><p>Ons team werkt vakkundig, netjes en met respect voor uw woning.</p></div>
+    <div class="stap"><div class="stap-dot"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9"/><path d="M7.5 11l2.5 2.5L14.5 8"/></svg></div><div class="stap-num">05</div><h3>Oplevering</h3><p>We leveren netjes op en controleren alles samen. 100% tevredenheid.</p></div>
+  </div>
+</section>
+
+<!-- OVER ONS -->
+<section id="over-ons">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Over TTC Projects</div>
+      <h2 class="section-title">Renovatie met passie & precisie</h2>
+      <p class="section-sub">TTC Projects is een gedreven bouwbedrijf gespecialiseerd in renovaties door heel België en Nederland.</p>
+      <ul class="about-bullets">
+        <li>Persoonlijk contact met eigenaar Tharik Torres</li>
+        <li>Actief in heel België 🇧🇪 en Nederland 🇳🇱</li>
+        <li>Transparante prijzen zonder verborgen kosten</li>
+        <li>Nette en tijdige uitvoering gegarandeerd</li>
+        <li>Kwaliteitsmateriaal voor een duurzaam resultaat</li>
+        <li>Gratis offerte, altijd vrijblijvend</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="margin-top:32px;display:inline-flex;">Vraag een gratis offerte aan</a>
+    </div>
+    <div class="about-visual">
+      <div class="owner-card">
+        <div class="owner-avatar">TT</div>
+        <div class="owner-info">
+          <h3>Tharik Torres</h3>
+          <p>Eigenaar / Founder — TTC Projects</p>
+        </div>
+      </div>
+      <div class="flags">
+        <div class="flag-badge">🇧🇪 België</div>
+        <div class="flag-badge">🇳🇱 Nederland</div>
+      </div>
+      <div class="contact-quick">
+        <div class="cq-item">
+          <div class="cq-icon" style="background:#25d366"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+          <div class="cq-text"><strong>WhatsApp & Telefoon</strong>+32 496 82 01 70</div>
+        </div>
+        <div class="cq-item">
+          <div class="cq-icon" style="background:#e4405f"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="1.5" fill="none"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="white" stroke-width="1.5" fill="none"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/></svg></div>
+          <div class="cq-text"><strong>Instagram</strong>@ttcprojects</div>
+        </div>
+        <div class="cq-item">
+          <div class="cq-icon" style="background:var(--blue-mid)"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="white" stroke-width="1.5" fill="none"/><circle cx="12" cy="10" r="3" stroke="white" stroke-width="1.5" fill="none"/></svg></div>
+          <div class="cq-text"><strong>Werkgebied</strong>Heel België & Nederland</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1)">
+        <p style="font-size:15px;color:rgba(255,255,255,0.6);line-height:1.7;font-style:italic">"Wij geloven dat een goed gerenoveerde ruimte het leven beter maakt. Elk project behandelen we als ons eigen huis."</p>
+        <p style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:10px">— Tharik Torres, eigenaar TTC Projects</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Neem contact op</div>
+  <h2 class="section-title">Vraag uw gratis offerte aan</h2>
+  <p class="section-sub">Vrijblijvend en kosteloos. Uw aanvraag gaat direct via WhatsApp naar Tharik Torres.</p>
+
+  <div class="contact-layout">
+    <!-- SIDEBAR -->
+    <div class="contact-sidebar">
+      <div class="sidebar-card">
+        <h4>Rechtstreeks contact</h4>
+        <div class="sidebar-contact-item">
+          <div class="sc-icon" style="background:#e8f8ee">
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#2e7d52;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 2 2 0 012 .96h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.82a16 16 0 006.29 6.29l1.22-1.22a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="sc-text"><strong>WhatsApp / Telefoon</strong><a href="tel:+32496820170">+32 496 82 01 70</a></div>
+        </div>
+        <div class="sidebar-contact-item">
+          <div class="sc-icon" style="background:#fce8ef">
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#c0325a;fill:none;stroke-width:2;stroke-linecap:round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="sc-text"><strong>Instagram</strong><a href="https://www.instagram.com/ttcprojects" target="_blank">@ttcprojects</a></div>
+        </div>
+        <div class="sidebar-contact-item">
+          <div class="sc-icon" style="background:#e8f1fb">
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--blue-mid);fill:none;stroke-width:2;stroke-linecap:round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="sc-text"><strong>Werkgebied</strong><span>Heel België & Nederland</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h4>Onze diensten</h4>
+        <div class="badge-row">
+          <span class="badge badge-blue">🛁 Badkamer</span>
+          <span class="badge badge-blue">🍳 Keuken</span>
+          <span class="badge badge-blue">🏠 Totaalrenovatie</span>
+          <span class="badge badge-blue">🪟 Tegelwerk</span>
+          <span class="badge badge-blue">🖌️ Schilderwerk</span>
+          <span class="badge badge-green">✓ Gratis offerte</span>
+          <span class="badge badge-green">✓ Snelle reactie</span>
+          <span class="badge badge-green">✓ 2 landen</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card" style="background:var(--blue-dark);border-color:transparent">
+        <h4 style="color:rgba(255,255,255,0.35)">Over Tharik Torres</h4>
+        <p style="font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7">Eigenaar en vakman met passie voor renovatie. Tharik Torres staat persoonlijk in voor elk project — van eerste afspraak tot oplevering.</p>
+        <p style="font-size:13px;color:rgba(255,255,255,0.35);margin-top:12px">📞 Bel of WhatsApp hem op <strong style="color:rgba(255,255,255,0.6)">+32 496 82 01 70</strong></p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form" id="offerteForm">
+      <h3>Offerte aanvragen</h3>
+      <p class="form-sub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Uw bericht wordt direct via WhatsApp naar Tharik gestuurd
+      </p>
+
+      <div class="form-section-title">👤 Uw gegevens</div>
+      <div class="form-row">
+        <div class="form-group"><label>Voornaam *</label><input type="text" id="f_naam" placeholder="Jan"></div>
+        <div class="form-group"><label>Achternaam *</label><input type="text" id="f_anaam" placeholder="Peeters"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Telefoonnummer *</label><input type="tel" id="f_tel" placeholder="+32 496 ..."></div>
+        <div class="form-group"><label>E-mailadres</label><input type="email" id="f_email" placeholder="jan@email.be"></div>
+      </div>
+
+      <div class="form-section-title">🏗️ Uw project</div>
+      <div class="form-row">
+        <div class="form-group"><label>Type renovatie *</label>
+          <select id="f_type">
+            <option value="">Kies een dienst...</option>
+            <option>Badkamerrenovatie</option>
+            <option>Keukenrenovatie</option>
+            <option>Totaalrenovatie</option>
+            <option>Tegelwerk</option>
+            <option>Schilderwerk</option>
+            <option>Meerdere diensten</option>
+            <option>Andere</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Gemeente / Stad *</label><input type="text" id="f_stad" placeholder="Antwerpen, Brussel..."></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Land</label>
+          <select id="f_land">
+            <option value="België">🇧🇪 België</option>
+            <option value="Nederland">🇳🇱 Nederland</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Gewenste startdatum</label><input type="text" id="f_datum" placeholder="bv. september 2025"></div>
+      </div>
+      <div class="form-group"><label>Geschat budget (optioneel)</label>
+        <select id="f_budget">
+          <option value="">Geen voorkeur / Nog niet zeker</option>
+          <option>Minder dan €2.000</option>
+          <option>€2.000 – €5.000</option>
+          <option>€5.000 – €10.000</option>
+          <option>€10.000 – €20.000</option>
+          <option>Meer dan €20.000</option>
+        </select>
+      </div>
+
+      <div class="form-section-title">💬 Extra informatie</div>
+      <div class="form-group"><label>Omschrijving van uw project *</label>
+        <textarea id="f_msg" placeholder="Beschrijf uw project: wat wilt u renoveren, afmetingen, specifieke wensen, materialen..."></textarea>
+      </div>
+      <div class="form-group"><label>Hoe heeft u ons gevonden?</label>
+        <select id="f_bron">
+          <option value="">Kies...</option>
+          <option>Instagram (@ttcprojects)</option>
+          <option>Via via / aanbeveling</option>
+          <option>Google</option>
+          <option>Andere</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" onclick="stuurWhatsApp()">
+        <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Offerte aanvragen via WhatsApp
+      </button>
+
+      <div class="success-msg" id="successMsg">
+        <div class="s-icon">✅</div>
+        <h4>WhatsApp geopend!</h4>
+        <p>Uw professionele offerteaanvraag staat klaar om te versturen naar Tharik Torres (+32 496 82 01 70). Klik op verzenden in WhatsApp!</p>
+      </div>
+      <p class="form-note">🔒 Uw gegevens worden alleen gebruikt om u te contacteren over uw renovatieproject.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">TTC <span>PROJECTS</span></div>
+    <p>© 2025 TTC Projects – Renovatie & Bouw · België 🇧🇪 & Nederland 🇳🇱</p>
+    <div class="footer-links">
+      <a href="#media">Projecten</a>
+      <a href="#diensten">Diensten</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.instagram.com/ttcprojects" target="_blank">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/32496820170?text=Hallo%20TTC%20Projects%2C%20ik%20wil%20graag%20meer%20informatie!" class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// TABS
+function showTab(name, btn) {
+  document.querySelectorAll('.media-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.media-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// 16 FOTO SLOTS
+const fotosGrid = document.getElementById('fotosGrid');
+for (let i = 0; i < 16; i++) {
+  const slot = document.createElement('div');
+  slot.className = 'foto-slot';
+  slot.innerHTML = `
+    <div class="upload-label">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      Foto toevoegen
+    </div>
+    <input type="file" accept="image/*">
+    <button class="foto-remove">✕</button>
+  `;
+  const input = slot.querySelector('input');
+  const removeBtn = slot.querySelector('.foto-remove');
+  input.addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        let img = slot.querySelector('img');
+        if (!img) { img = document.createElement('img'); slot.insertBefore(img, slot.firstChild); }
+        img.src = e.target.result;
+        slot.classList.add('has-img');
+      };
+      reader.readAsDataURL(this.files[0]);
+    }
+  });
+  removeBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    slot.classList.remove('has-img');
+    const img = slot.querySelector('img');
+    if (img) img.remove();
+    input.value = '';
+  });
+  fotosGrid.appendChild(slot);
+}
+
+// 2 VIDEO SLOTS
+const videoGrid = document.getElementById('videoGrid');
+for (let i = 0; i < 2; i++) {
+  const slot = document.createElement('div');
+  slot.className = 'video-slot';
+  slot.innerHTML = `
+    <div class="upload-label">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      Video toevoegen<br><small style="font-size:11px;opacity:.6">MP4, MOV...</small>
+    </div>
+    <input type="file" accept="video/*">
+    <button class="video-remove">✕</button>
+  `;
+  const input = slot.querySelector('input');
+  const removeBtn = slot.querySelector('.video-remove');
+  input.addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+      const url = URL.createObjectURL(this.files[0]);
+      let vid = slot.querySelector('video');
+      if (!vid) { vid = document.createElement('video'); vid.controls = true; slot.insertBefore(vid, slot.firstChild); }
+      vid.src = url;
+      slot.classList.add('has-vid');
+    }
+  });
+  removeBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    slot.classList.remove('has-vid');
+    const vid = slot.querySelector('video');
+    if (vid) vid.remove();
+    input.value = '';
+  });
+  videoGrid.appendChild(slot);
+}
+
+// HERO BUTTON SCROLL TO FORM
+document.getElementById('heroOfferte').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('offerteForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// WHATSAPP FORM
+function stuurWhatsApp() {
+  const naam   = document.getElementById('f_naam').value.trim();
+  const anaam  = document.getElementById('f_anaam').value.trim();
+  const tel    = document.getElementById('f_tel').value.trim();
+  const email  = document.getElementById('f_email').value.trim();
+  const type   = document.getElementById('f_type').value;
+  const stad   = document.getElementById('f_stad').value.trim();
+  const land   = document.getElementById('f_land').value;
+  const datum  = document.getElementById('f_datum').value.trim();
+  const budget = document.getElementById('f_budget').value;
+  const msg    = document.getElementById('f_msg').value.trim();
+  const bron   = document.getElementById('f_bron').value;
+
+  if (!naam || !tel || !type || !stad || !msg) {
+    alert('⚠️ Vul alle verplichte velden in (*)');
+    return;
+  }
+
+  const nu = new Date().toLocaleDateString('nl-BE', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+
+  let tekst = `🏗️ *OFFERTEAANVRAAG — TTC Projects*\n`;
+  tekst += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+  tekst += `👤 *KLANTGEGEVENS*\n`;
+  tekst += `• Naam: *${naam} ${anaam}*\n`;
+  tekst += `• Telefoon: *${tel}*\n`;
+  if (email) tekst += `• E-mail: ${email}\n`;
+  tekst += `\n🏠 *PROJECTDETAILS*\n`;
+  tekst += `• Type: *${type}*\n`;
+  tekst += `• Locatie: *${stad}, ${land}*\n`;
+  if (datum) tekst += `• Gewenste start: ${datum}\n`;
+  if (budget) tekst += `• Budget: ${budget}\n`;
+  tekst += `\n💬 *OMSCHRIJVING*\n${msg}\n`;
+  if (bron) tekst += `\n📣 *Gevonden via:* ${bron}\n`;
+  tekst += `\n━━━━━━━━━━━━━━━━━━━━\n`;
+  tekst += `📅 Aangevraagd op: ${nu}\n`;
+  tekst += `🌐 Via: ttcprojects.com`;
+
+  const url = `https://wa.me/32496820170?text=${encodeURIComponent(tekst)}`;
+  window.open(url, '_blank');
+
+  const msg_el = document.getElementById('successMsg');
+  msg_el.style.display = 'block';
+  msg_el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  setTimeout(() => msg_el.style.display = 'none', 7000);
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
